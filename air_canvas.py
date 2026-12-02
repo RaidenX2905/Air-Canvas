@@ -905,7 +905,6 @@ def main():
 
         def push_undo_snapshot():
             """Pushes deep-cloned immutable snapshot onto undo stack and clears redo stack."""
-            nonlocal redo_stack
             if len(undo_stack) >= max_history:
                 undo_stack.pop(0)
             undo_stack.append([s.clone() for s in strokes])

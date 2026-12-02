@@ -480,7 +480,8 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
       loaderOverlay.classList.add('hidden');
     } catch (err) {
       console.error('MediaPipe Init Error:', err);
-      loaderText.innerHTML = `<span style="color:#ef4444">Failed to initialize: ${err.message}</span>`;
+      loaderText.textContent = `Failed to initialize: ${err.message}`;
+      loaderText.style.color = '#ef4444';
     }
   }
 
@@ -529,7 +530,8 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
         await populateCameraList(deviceId);
       } catch (err2) {
         console.error('Camera Access Error:', err2);
-        loaderText.innerHTML = `<span style="color:#ef4444">Camera Error: ${err2.message}</span>`;
+        loaderText.textContent = `Camera Error: ${err2.message}`;
+        loaderText.style.color = '#ef4444';
         throw err2;
       }
     }
@@ -539,7 +541,7 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
     try {
       const devices = await navigator.mediaDevices.enumerateDevices();
       const videoDevices = devices.filter(d => d.kind === 'videoinput');
-      cameraSelect.innerHTML = '';
+      cameraSelect.replaceChildren();
 
       // Determine active deviceId from current active video track if not passed
       let activeTrackId = selectedDeviceId;
@@ -980,3 +982,14 @@ import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@m
   await initMediaPipe();
   renderLoop();
 })();
+
+// Clean up camera tracks and inference resources on page unload
+window.addEventListener('pagehide', () => {
+  if (typeof video !== 'undefined' && video && video.srcObject) {
+    video.srcObject.getTracks().forEach((t) => t.stop());
+    video.srcObject = null;
+  }
+  if (typeof handLandmarker !== 'undefined' && handLandmarker && typeof handLandmarker.close === 'function') {
+    try { handLandmarker.close(); } catch (_) {}
+  }
+});

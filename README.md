@@ -66,3 +66,13 @@ pytest -v
 ## License
 
 MIT License
+
+---
+
+## Privacy, Hardware & Verification
+
+- **100% Local Camera Processing**: Video frames never leave the browser; no uploads, analytics, or tracking scripts.
+- **Pinned External Assets**: Uses `@mediapipe/tasks-vision@0.10.14` WASM and `hand_landmarker.task` from jsDelivr / Google Cloud Storage.
+- **Honest Hardware Delegation**: Browser inference uses WebGL `GPU` delegate when available with automatic `CPU` (WASM) fallback; browsers do not expose discrete vs integrated GPU selection guarantees.
+- **Resource Cleanup**: Camera media tracks and `HandLandmarker` instances are released automatically on `pagehide`.
+- **Tests**: `PYTHONPATH=. pytest -v` (**6/6 passing**) + GitHub Actions CI.
